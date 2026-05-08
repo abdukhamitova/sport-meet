@@ -2,8 +2,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../data/events_repository.dart';
 import '../../domain/models/event_post.dart';
 
-// ─── State ────────────────────────────────────────────────────────────────────
-
 enum EventsFeedStatus { initial, loading, success, failure }
 
 class EventsFeedState {
@@ -29,8 +27,6 @@ class EventsFeedState {
     );
   }
 }
-
-// ─── Cubit ────────────────────────────────────────────────────────────────────
 
 class EventsFeedCubit extends Cubit<EventsFeedState> {
   final EventsRepository _repository;

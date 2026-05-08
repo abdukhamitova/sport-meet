@@ -34,7 +34,6 @@ class _EventsView extends StatelessWidget {
             bottom: false,
             child: Column(
               children: [
-                // AppBar
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                   child: Row(
@@ -72,7 +71,6 @@ class _EventsView extends StatelessWidget {
                   ),
                 ),
                 Container(height: 1, color: AppColors.divider),
-                // Feed
                 Expanded(
                   child: BlocBuilder<EventsFeedCubit, EventsFeedState>(
                     builder: (context, state) {

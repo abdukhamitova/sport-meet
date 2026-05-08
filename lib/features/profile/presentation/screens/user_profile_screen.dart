@@ -94,7 +94,6 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
             child: SingleChildScrollView(
               child: Column(
                 children: [
-                  // App bar
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
                     child: Row(
@@ -115,7 +114,6 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                       ],
                     ),
                   ),
-                  // Avatar
                   Container(
                     width: 80, height: 80,
                     decoration: BoxDecoration(
@@ -135,7 +133,6 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                   Text(city.isNotEmpty ? city : 'Город не указан',
                     style: GoogleFonts.inter(fontSize: 14, color: AppColors.textSecondary)),
                   const SizedBox(height: 16),
-                  // Tags
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -145,7 +142,6 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                     ],
                   ),
                   const SizedBox(height: 20),
-                  // Bottom card
                   Container(
                     decoration: BoxDecoration(
                       color: AppColors.surface,

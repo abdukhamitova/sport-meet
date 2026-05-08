@@ -127,7 +127,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             bottom: false,
             child: Column(
               children: [
-                // App bar
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
                   child: Row(
@@ -152,14 +151,12 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     ],
                   ),
                 ),
-                // Form
                 Expanded(
                   child: SingleChildScrollView(
                     padding: const EdgeInsets.fromLTRB(20, 16, 20, 100),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // Avatar picker
                         Center(
                           child: GestureDetector(
                             onTap: _pickAvatar,

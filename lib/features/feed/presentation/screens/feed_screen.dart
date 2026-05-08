@@ -91,7 +91,6 @@ class _FeedScreenState extends State<FeedScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Header
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
                   child: Column(
@@ -103,7 +102,6 @@ class _FeedScreenState extends State<FeedScreen> {
                       Text('Найди своего спортивного напарника',
                         style: GoogleFonts.inter(fontSize: 13, color: AppColors.textSecondary)),
                       const SizedBox(height: 16),
-                      // Search
                       Container(
                         height: 48,
                         decoration: BoxDecoration(
@@ -124,7 +122,6 @@ class _FeedScreenState extends State<FeedScreen> {
                         ),
                       ),
                       const SizedBox(height: 12),
-                      // Filters
                       SingleChildScrollView(
                         scrollDirection: Axis.horizontal,
                         child: Row(
@@ -142,7 +139,6 @@ class _FeedScreenState extends State<FeedScreen> {
                   ),
                 ),
                 const SizedBox(height: 12),
-                // List
                 Expanded(
                   child: _isLoading
                       ? const Center(child: CircularProgressIndicator())
@@ -218,7 +214,6 @@ class _UserCard extends StatelessWidget {
         child: Row(
           children: [
             const SizedBox(width: 13),
-            // Avatar
             Container(
               width: 60, height: 60,
               decoration: BoxDecoration(
@@ -230,7 +225,6 @@ class _UserCard extends StatelessWidget {
               child: Center(child: Text(avatarEmoji, style: const TextStyle(fontSize: 26))),
             ),
             const SizedBox(width: 12),
-            // Info
             Expanded(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -256,7 +250,6 @@ class _UserCard extends StatelessWidget {
                 ],
               ),
             ),
-            // Button
             Padding(
               padding: const EdgeInsets.only(right: 12),
               child: Container(

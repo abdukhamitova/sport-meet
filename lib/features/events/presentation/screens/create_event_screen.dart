@@ -105,7 +105,6 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Content field
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -133,7 +132,6 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
               ],
             ),
             Container(height: 1, color: AppColors.divider, margin: const EdgeInsets.symmetric(vertical: 16)),
-            // Photo picker
             if (_imageFile != null) ...[
               ClipRRect(
                 borderRadius: BorderRadius.circular(16),
@@ -169,7 +167,6 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
               ),
               const SizedBox(height: 16),
             ],
-            // Sport selector
             Text('Вид спорта',
               style: GoogleFonts.inter(fontSize: 13, color: AppColors.textSecondary)),
             const SizedBox(height: 10),
@@ -194,7 +191,6 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
               }).toList(),
             ),
             const SizedBox(height: 20),
-            // Location
             _FieldRow(
               icon: Icons.location_on_outlined,
               child: TextField(
@@ -208,7 +204,6 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
               ),
             ),
             const SizedBox(height: 12),
-            // Time
             _FieldRow(
               icon: Icons.access_time_rounded,
               child: TextField(

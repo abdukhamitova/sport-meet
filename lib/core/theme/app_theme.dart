@@ -1,47 +1,36 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-// ─── Colors extracted from Figma SportMeet Dark UI ───────────────────────────
 class AppColors {
-  // Backgrounds
-  static const Color bg = Color(0xFF120D1F);          // main background
-  static const Color surface = Color(0xFF1C152E);     // card surface
-  static const Color input = Color(0xFF291F42);       // input & button bg
-  static const Color navBg = Color(0xFA1C152E);       // bottom nav
+  static const Color bg = Color(0xFF120D1F);
+  static const Color surface = Color(0xFF1C152E);
+  static const Color input = Color(0xFF291F42);
+  static const Color navBg = Color(0xFA1C152E);
 
-  // Brand gradient: from #8C40FF → #E047AD
   static const Color gradStart = Color(0xFF8C40FF);
   static const Color gradEnd = Color(0xFFE047AD);
 
-  // Text
   static const Color textPrimary = Color(0xFFFFFFFF);
   static const Color textSecondary = Color(0xFF998CB8);
   static const Color textHint = Color(0xFF665C85);
   static const Color textAccent = Color(0xFFB26BFF);
 
-  // Borders
   static const Color border = Color(0xFF2A1F40);
-  static const Color borderActive = Color(0x8C8C40FF);  // 55% opacity purple
+  static const Color borderActive = Color(0x8C8C40FF);
 
-  // Skill level badges
   static const Color beginner = Color(0xFF2ECC8A);
   static const Color intermediate = Color(0xFF8C40FF);
   static const Color pro = Color(0xFFFF9825);
   static const Color pink = Color(0xFFE047AD);
 
-  // Divider
   static const Color divider = Color(0x4D665C85);
-
-  // Online dot
   static const Color online = Color(0xFF2ECC8A);
 
-  // Transparent overlays
   static Color cardBorder = Colors.white.withOpacity(0.07);
   static Color filterInactive = Colors.white.withOpacity(0.07);
   static Color filterBorderInactive = Colors.white.withOpacity(0.10);
 }
 
-// ─── Gradients ────────────────────────────────────────────────────────────────
 class AppGradients {
   static const LinearGradient brand = LinearGradient(
     begin: Alignment.topCenter,
@@ -56,7 +45,6 @@ class AppGradients {
     stops: [0.0, 0.35],
   );
 
-  // Login screen gradient (diagonal purple)
   static LinearGradient loginBg = LinearGradient(
     begin: const Alignment(-0.97, -0.26),
     end: const Alignment(0.97, 0.26),
@@ -68,7 +56,6 @@ class AppGradients {
     stops: const [0.13, 0.50, 0.87],
   );
 
-  // Accent line on cards
   static const LinearGradient accentLine = LinearGradient(
     begin: Alignment.centerLeft,
     end: Alignment.centerRight,
@@ -77,7 +64,6 @@ class AppGradients {
   );
 }
 
-// ─── Theme ────────────────────────────────────────────────────────────────────
 class AppTheme {
   static ThemeData get dark {
     final base = ThemeData.dark(useMaterial3: true);

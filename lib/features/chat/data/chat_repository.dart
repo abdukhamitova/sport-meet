@@ -69,7 +69,6 @@ class ChatRepository {
 
     final conversations = convMap.values.toList();
 
-    // Load profiles for each conversation
     for (final conv in conversations) {
       final profile = await _client
           .from('profiles')

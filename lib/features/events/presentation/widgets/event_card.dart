@@ -61,7 +61,6 @@ class _EventCardState extends State<EventCard> with SingleTickerProviderStateMix
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Avatar
           Container(
             width: 40, height: 40,
             decoration: BoxDecoration(
@@ -80,7 +79,6 @@ class _EventCardState extends State<EventCard> with SingleTickerProviderStateMix
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Header
                 Row(
                   children: [
                     Text(post.authorName,
@@ -91,10 +89,8 @@ class _EventCardState extends State<EventCard> with SingleTickerProviderStateMix
                   ],
                 ),
                 const SizedBox(height: 6),
-                // Content
                 Text(post.content,
                   style: GoogleFonts.inter(fontSize: 14, color: AppColors.textPrimary, height: 1.5)),
-                // Tags
                 if (post.sport != null || post.location != null || post.eventTime != null) ...[
                   const SizedBox(height: 10),
                   Wrap(
@@ -119,10 +115,8 @@ class _EventCardState extends State<EventCard> with SingleTickerProviderStateMix
                   ),
                 ],
                 const SizedBox(height: 12),
-                // Actions
                 Row(
                   children: [
-                    // Like
                     GestureDetector(
                       onTap: _onLike,
                       child: Row(
@@ -142,7 +136,6 @@ class _EventCardState extends State<EventCard> with SingleTickerProviderStateMix
                       ),
                     ),
                     const SizedBox(width: 20),
-                    // Comment
                     GestureDetector(
                       onTap: () => CommentsBottomSheet.show(context, post),
                       child: Row(

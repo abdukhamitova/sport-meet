@@ -13,7 +13,7 @@ class UserModel {
   final int partners;
   final double rating;
   final String bio;
-  final List<int> activeDays; // 0=Mon .. 6=Sun
+  final List<int> activeDays;
   final String schedule;
   final String avatarEmoji;
 
@@ -84,7 +84,6 @@ class MessageModel {
   });
 }
 
-// ─── Mock data ─────────────────────────────────────────────────────────────────
 final List<UserModel> mockUsers = [
   const UserModel(
     id: '1',

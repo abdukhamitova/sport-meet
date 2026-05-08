@@ -78,7 +78,6 @@ class _CommentsBottomSheetState extends State<CommentsBottomSheet> {
       minChildSize: 0.4,
       builder: (_, scrollCtrl) => Column(
         children: [
-          // Handle
           const SizedBox(height: 12),
           Center(
             child: Container(
@@ -90,7 +89,6 @@ class _CommentsBottomSheetState extends State<CommentsBottomSheet> {
             ),
           ),
           const SizedBox(height: 12),
-          // Title
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Row(
@@ -106,7 +104,6 @@ class _CommentsBottomSheetState extends State<CommentsBottomSheet> {
             ),
           ),
           Container(height: 1, margin: const EdgeInsets.symmetric(vertical: 12), color: AppColors.divider),
-          // Comments list
           Expanded(
             child: _loading
                 ? const Center(child: CircularProgressIndicator())
@@ -124,7 +121,6 @@ class _CommentsBottomSheetState extends State<CommentsBottomSheet> {
                         ),
                       ),
           ),
-          // Input
           Container(
             padding: EdgeInsets.fromLTRB(16, 12, 16, MediaQuery.of(context).viewInsets.bottom + 16),
             decoration: BoxDecoration(

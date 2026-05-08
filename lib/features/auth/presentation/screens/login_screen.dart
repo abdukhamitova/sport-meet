@@ -51,7 +51,6 @@ class _LoginScreenState extends State<LoginScreen> {
       child: Scaffold(
         body: Stack(
           children: [
-            // ── Background gradient (diagonal purple, Figma: bg-grad)
             Positioned.fill(
               child: Container(
                 decoration: BoxDecoration(
@@ -59,7 +58,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
               ),
             ),
-            // ── Decorative ellipses
             Positioned(
               left: -100, top: -80,
               child: _GlowCircle(size: 300, color: AppColors.gradStart, opacity: 0.18),
@@ -72,13 +70,10 @@ class _LoginScreenState extends State<LoginScreen> {
               left: 30, top: 370,
               child: _GlowCircle(size: 110, color: AppColors.gradStart, opacity: 0.12),
             ),
-            // ── Content
             SafeArea(
               child: Column(
                 children: [
-                  // Status bar spacer
                   const SizedBox(height: 44),
-                  // ── Logo area
                   Container(
                     width: 80,
                     height: 80,
@@ -111,14 +106,12 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ),
                   const SizedBox(height: 24),
-                  // ── Sport icons row
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: ['🏃', '⚽', '🏋️', '🎾', '🚴'].map((e) =>
                       _SportIcon(emoji: e),
                     ).toList(),
                   ),
-                  // ── Bottom card
                   Expanded(
                     child: Align(
                       alignment: Alignment.bottomCenter,
@@ -180,7 +173,6 @@ class _LoginCard extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // Accent line at top
           Container(
             height: 3,
             decoration: BoxDecoration(
@@ -258,7 +250,6 @@ class _LoginCard extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 20),
-                  // Divider with text
                   Row(
                     children: [
                       Expanded(child: Container(height: 1, color: AppColors.divider)),

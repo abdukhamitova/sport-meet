@@ -150,7 +150,6 @@ class _RegisterCard extends StatelessWidget {
                   Text('Заполни данные и начни находить партнёров',
                     style: GoogleFonts.inter(fontSize: 13, color: AppColors.textSecondary)),
                   const SizedBox(height: 24),
-                  // Name + Age row (Figma layout)
                   Row(
                     children: [
                       Expanded(

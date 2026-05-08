@@ -2,7 +2,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-// ─── Events ────────────────────────────────────────────────────────────────────
 abstract class AuthEvent extends Equatable {
   @override
   List<Object?> get props => [];
@@ -29,7 +28,6 @@ class SignUpRequested extends AuthEvent {
 
 class SignOutRequested extends AuthEvent {}
 
-// ─── States ────────────────────────────────────────────────────────────────────
 abstract class AuthState extends Equatable {
   @override
   List<Object?> get props => [];
@@ -52,7 +50,6 @@ class AuthFailure extends AuthState {
   List<Object?> get props => [message];
 }
 
-// ─── BLoC ─────────────────────────────────────────────────────────────────────
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   AuthBloc() : super(AuthInitial()) {
     on<AuthCheckRequested>(_onCheck);

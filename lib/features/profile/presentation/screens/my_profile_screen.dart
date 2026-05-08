@@ -78,7 +78,6 @@ class _MyProfileScreenState extends State<MyProfileScreen> {
             bottom: false,
             child: Column(
               children: [
-                // App bar
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
                   child: Row(
@@ -119,7 +118,6 @@ class _MyProfileScreenState extends State<MyProfileScreen> {
                     child: Column(
                       children: [
                         const SizedBox(height: 16),
-                        // Avatar
                         Container(
                           width: 80, height: 80,
                           decoration: BoxDecoration(
@@ -139,7 +137,6 @@ class _MyProfileScreenState extends State<MyProfileScreen> {
                         Text(city.isNotEmpty ? city : 'Город не указан',
                           style: GoogleFonts.inter(fontSize: 14, color: AppColors.textSecondary)),
                         const SizedBox(height: 16),
-                        // Tags
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -149,7 +146,6 @@ class _MyProfileScreenState extends State<MyProfileScreen> {
                           ],
                         ),
                         const SizedBox(height: 20),
-                        // Bottom card
                         Container(
                           margin: const EdgeInsets.symmetric(horizontal: 0),
                           decoration: BoxDecoration(

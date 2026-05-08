@@ -84,7 +84,6 @@ class _ChatScreenState extends State<ChatScreen> {
     if (text.isEmpty) return;
     _msgCtrl.clear();
 
-    // Оптимистично добавляем сообщение сразу
     setState(() {
       _messages.add({
         'sender_id': _myId,
@@ -111,7 +110,6 @@ class _ChatScreenState extends State<ChatScreen> {
     return Scaffold(
       body: Column(
         children: [
-          // Header
           Container(
             color: AppColors.bg,
             child: SafeArea(
@@ -155,7 +153,6 @@ class _ChatScreenState extends State<ChatScreen> {
               ),
             ),
           ),
-          // Messages
           Expanded(
             child: _isLoading
                 ? const Center(child: CircularProgressIndicator())
@@ -182,7 +179,6 @@ class _ChatScreenState extends State<ChatScreen> {
                           ),
                   ),
           ),
-          // Input
           Container(
             decoration: BoxDecoration(
               color: AppColors.surface,
