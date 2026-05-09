@@ -22,23 +22,6 @@ class ChatRepository {
     });
   }
 
-  RealtimeChannel subscribeToMessages(String otherUserId, void Function(Map<String, dynamic>) onMessage) {
-    return _client
-        .channel('messages:$_userId:$otherUserId')
-        .onPostgresChanges(
-          event: PostgresChangeEvent.insert,
-          schema: 'public',
-          table: 'messages',
-          callback: (payload) {
-            final row = payload.newRecord;
-            final isFromOther =
-                row['sender_id'] == otherUserId && row['receiver_id'] == _userId;
-            if (isFromOther) onMessage(row);
-          },
-        )
-        .subscribe();
-  }
-
   Future<List<Map<String, dynamic>>> getConversations() async {
     final sent = await _client
         .from('messages')

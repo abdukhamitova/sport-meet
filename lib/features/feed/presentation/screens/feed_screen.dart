@@ -216,6 +216,7 @@ class _UserCard extends StatelessWidget {
     final name = user['name'] ?? 'Без имени';
     final sport = user['sport'] ?? '';
     final level = user['level'] ?? '';
+    final avatarUrl = user['avatar_url'] as String?;
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -236,7 +237,9 @@ class _UserCard extends StatelessWidget {
                   colors: [levelColor.withValues(alpha: 0.8), AppColors.gradStart.withValues(alpha: 0.6)],
                 ),
               ),
-              child: const Center(child: Icon(Icons.person, size: 26, color: Colors.white)),
+              child: avatarUrl != null
+                  ? ClipOval(child: Image.network(avatarUrl, fit: BoxFit.cover, width: 60, height: 60))
+                  : const Center(child: Icon(Icons.person, size: 26, color: Colors.white)),
             ),
             const SizedBox(width: 12),
             Expanded(

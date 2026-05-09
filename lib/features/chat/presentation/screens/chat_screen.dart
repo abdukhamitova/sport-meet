@@ -21,7 +21,6 @@ class _ChatScreenState extends State<ChatScreen> {
   List<Map<String, dynamic>> _messages = [];
   Map<String, dynamic>? _otherUser;
   bool _isLoading = true;
-  RealtimeChannel? _channel;
 
   String get _myId => Supabase.instance.client.auth.currentUser!.id;
 
@@ -29,7 +28,6 @@ class _ChatScreenState extends State<ChatScreen> {
   void initState() {
     super.initState();
     _load();
-    _subscribeRealtime();
     if (widget.initialMessage != null) {
       _msgCtrl.text = widget.initialMessage!;
     }
@@ -37,7 +35,6 @@ class _ChatScreenState extends State<ChatScreen> {
 
   @override
   void dispose() {
-    _channel?.unsubscribe();
     _msgCtrl.dispose();
     _scrollCtrl.dispose();
     super.dispose();
@@ -60,12 +57,6 @@ class _ChatScreenState extends State<ChatScreen> {
     _scrollToBottom();
   }
 
-  void _subscribeRealtime() {
-    _channel = _repo.subscribeToMessages(widget.userId, (msg) {
-      setState(() => _messages.add(msg));
-      _scrollToBottom();
-    });
-  }
 
   void _scrollToBottom() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
