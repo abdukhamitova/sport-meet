@@ -127,12 +127,11 @@ class _EventsView extends StatelessWidget {
           Positioned(
             bottom: 0, left: 0, right: 0,
             child: SportMeetBottomNav(
-              currentIndex: 2,
+              currentIndex: 1,
               onTap: (i) {
                 if (i == 0) context.go('/home/0');
-                if (i == 1) context.go('/home/1');
+                if (i == 2) context.go('/home/2');
                 if (i == 3) context.go('/home/3');
-                if (i == 4) context.go('/home/4');
               },
             ),
           ),

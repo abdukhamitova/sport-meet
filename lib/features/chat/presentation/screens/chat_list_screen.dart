@@ -44,7 +44,7 @@ class _ChatListScreenState extends State<ChatListScreen> {
               children: [
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
-                  child: Text('Чаты 💬',
+                  child: Text('Чаты',
                     style: GoogleFonts.inter(fontSize: 24, fontWeight: FontWeight.w700, color: Colors.white)),
                 ),
                 Expanded(
@@ -81,11 +81,8 @@ class _ChatListScreenState extends State<ChatListScreen> {
                                               shape: BoxShape.circle,
                                               gradient: AppGradients.brand,
                                             ),
-                                            child: Center(
-                                              child: Text(
-                                                conv['avatar_emoji'] ?? '💪',
-                                                style: const TextStyle(fontSize: 22),
-                                              ),
+                                            child: const Center(
+                                              child: Icon(Icons.person, size: 24, color: Colors.white),
                                             ),
                                           ),
                                           const SizedBox(width: 14),
@@ -120,12 +117,11 @@ class _ChatListScreenState extends State<ChatListScreen> {
           Positioned(
             bottom: 0, left: 0, right: 0,
             child: SportMeetBottomNav(
-              currentIndex: 3,
+              currentIndex: 2,
               onTap: (i) {
                 if (i == 0) context.go('/home/0');
                 if (i == 1) context.go('/home/1');
-                if (i == 2) context.go('/home/2');
-                if (i == 4) context.go('/home/4');
+                if (i == 3) context.go('/home/3');
               },
             ),
           ),

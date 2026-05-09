@@ -13,11 +13,10 @@ class SportMeetBottomNav extends StatelessWidget {
   });
 
   static const _items = [
-    _NavItem(emoji: '🏠', label: 'Главная'),
-    _NavItem(emoji: '👥', label: 'Люди'),
-    _NavItem(emoji: '📅', label: 'Ивенты'),
-    _NavItem(emoji: '💬', label: 'Чат'),
-    _NavItem(emoji: '👤', label: 'Профиль'),
+    _NavItem(icon: Icons.people_outline_rounded, label: 'Люди'),
+    _NavItem(icon: Icons.calendar_today_outlined, label: 'События'),
+    _NavItem(icon: Icons.chat_bubble_outline_rounded, label: 'Чат'),
+    _NavItem(icon: Icons.person_outline_rounded, label: 'Профиль'),
   ];
 
   @override
@@ -41,7 +40,11 @@ class SportMeetBottomNav extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(item.emoji, style: const TextStyle(fontSize: 20)),
+                  Icon(
+                    item.icon,
+                    size: 22,
+                    color: isActive ? AppColors.textAccent : AppColors.textSecondary,
+                  ),
                   const SizedBox(height: 2),
                   Text(
                     item.label,
@@ -62,7 +65,7 @@ class SportMeetBottomNav extends StatelessWidget {
 }
 
 class _NavItem {
-  final String emoji;
+  final IconData icon;
   final String label;
-  const _NavItem({required this.emoji, required this.label});
+  const _NavItem({required this.icon, required this.label});
 }

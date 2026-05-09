@@ -105,7 +105,6 @@ class _ChatScreenState extends State<ChatScreen> {
   @override
   Widget build(BuildContext context) {
     final name = _otherUser?['name'] ?? '...';
-    final avatarEmoji = _otherUser?['avatar_emoji'] ?? '💪';
 
     return Scaffold(
       body: Column(
@@ -141,7 +140,7 @@ class _ChatScreenState extends State<ChatScreen> {
                         shape: BoxShape.circle,
                         gradient: AppGradients.brand,
                       ),
-                      child: Center(child: Text(avatarEmoji, style: const TextStyle(fontSize: 20))),
+                      child: const Center(child: Icon(Icons.person, size: 20, color: Colors.white)),
                     ),
                     const SizedBox(width: 10),
                     Expanded(

@@ -15,6 +15,7 @@ class FeedScreen extends StatefulWidget {
 
 class _FeedScreenState extends State<FeedScreen> {
   String _selectedFilter = 'Все';
+  String _selectedLevel = 'Все';
   final _searchCtrl = TextEditingController();
   List<Map<String, dynamic>> _users = [];
   bool _isLoading = true;
@@ -52,10 +53,12 @@ class _FeedScreenState extends State<FeedScreen> {
     return _users.where((u) {
       final name = (u['name'] ?? '').toString().toLowerCase();
       final sport = (u['sport'] ?? '').toString().toLowerCase();
-      final matchesFilter = _selectedFilter == 'Все' ||
-          sport.contains(_selectedFilter.toLowerCase().replaceAll(RegExp(r'[^\w]'), ''));
+      final level = (u['level'] ?? '').toString();
+      final matchesSport = _selectedFilter == 'Все' ||
+          sport == _selectedFilter.toLowerCase();
+      final matchesLevel = _selectedLevel == 'Все' || level == _selectedLevel;
       final matchesSearch = q.isEmpty || name.contains(q) || sport.contains(q);
-      return matchesFilter && matchesSearch;
+      return matchesSport && matchesLevel && matchesSearch;
     }).toList();
   }
 
@@ -96,7 +99,7 @@ class _FeedScreenState extends State<FeedScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Найти партнёра 🔍',
+                      Text('Найти партнёра',
                         style: GoogleFonts.inter(fontSize: 24, fontWeight: FontWeight.w700, color: Colors.white)),
                       const SizedBox(height: 4),
                       Text('Найди своего спортивного напарника',
@@ -114,7 +117,7 @@ class _FeedScreenState extends State<FeedScreen> {
                           onChanged: (_) => setState(() {}),
                           style: GoogleFonts.inter(color: Colors.white, fontSize: 13),
                           decoration: InputDecoration(
-                            hintText: '🔍  Поиск по имени или виду спорта…',
+                            hintText: 'Поиск по имени или виду спорта…',
                             hintStyle: GoogleFonts.inter(color: AppColors.textSecondary, fontSize: 13),
                             border: InputBorder.none,
                             contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
@@ -131,6 +134,20 @@ class _FeedScreenState extends State<FeedScreen> {
                               label: f,
                               isSelected: _selectedFilter == f,
                               onTap: () => setState(() => _selectedFilter = f),
+                            ),
+                          )).toList(),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Row(
+                          children: ['Все', ...AppConstants.skillLevels].map((l) => Padding(
+                            padding: const EdgeInsets.only(right: 8),
+                            child: SportFilterChip(
+                              label: l,
+                              isSelected: _selectedLevel == l,
+                              onTap: () => setState(() => _selectedLevel = l),
                             ),
                           )).toList(),
                         ),
@@ -174,12 +191,11 @@ class _FeedScreenState extends State<FeedScreen> {
           Positioned(
             bottom: 0, left: 0, right: 0,
             child: SportMeetBottomNav(
-              currentIndex: 1,
+              currentIndex: 0,
               onTap: (i) {
-                if (i == 0) context.go('/home/0');
+                if (i == 1) context.go('/home/1');
                 if (i == 2) context.go('/home/2');
                 if (i == 3) context.go('/home/3');
-                if (i == 4) context.go('/home/4');
               },
             ),
           ),
@@ -200,8 +216,6 @@ class _UserCard extends StatelessWidget {
     final name = user['name'] ?? 'Без имени';
     final sport = user['sport'] ?? '';
     final level = user['level'] ?? '';
-    final avatarEmoji = user['avatar_emoji'] ?? '💪';
-
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -222,7 +236,7 @@ class _UserCard extends StatelessWidget {
                   colors: [levelColor.withValues(alpha: 0.8), AppColors.gradStart.withValues(alpha: 0.6)],
                 ),
               ),
-              child: Center(child: Text(avatarEmoji, style: const TextStyle(fontSize: 26))),
+              child: const Center(child: Icon(Icons.person, size: 26, color: Colors.white)),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -233,8 +247,16 @@ class _UserCard extends StatelessWidget {
                   Text(name,
                     style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.white)),
                   const SizedBox(height: 4),
-                  Text(sport.isNotEmpty ? sport : 'Спорт не указан',
-                    style: GoogleFonts.inter(fontSize: 13, color: AppColors.textSecondary)),
+                  Row(
+                    children: [
+                      if (sport.isNotEmpty) ...[
+                        Icon(AppConstants.sportIcon(sport), size: 13, color: AppColors.textSecondary),
+                        const SizedBox(width: 4),
+                      ],
+                      Text(sport.isNotEmpty ? sport : 'Спорт не указан',
+                        style: GoogleFonts.inter(fontSize: 13, color: AppColors.textSecondary)),
+                    ],
+                  ),
                   if (level.isNotEmpty) ...[
                     const SizedBox(height: 5),
                     Container(

@@ -1,20 +1,8 @@
-import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import '../../../feed/presentation/screens/feed_screen.dart';
 import '../../../events/presentation/screens/events_screen.dart';
 import '../../../chat/presentation/screens/chat_list_screen.dart';
 import '../../../profile/presentation/screens/my_profile_screen.dart';
-
-class _HomeTab extends StatelessWidget {
-  const _HomeTab();
-  @override
-  Widget build(BuildContext context) {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.go('/home/1');
-    });
-    return const SizedBox.shrink();
-  }
-}
+import 'package:flutter/material.dart';
 
 class HomeShell extends StatelessWidget {
   final int tabIndex;
@@ -24,10 +12,9 @@ class HomeShell extends StatelessWidget {
   Widget build(BuildContext context) {
     return switch (tabIndex) {
       0 => const FeedScreen(),
-      1 => const FeedScreen(),
-      2 => const EventsScreen(),
-      3 => const ChatListScreen(),
-      4 => const MyProfileScreen(),
+      1 => const EventsScreen(),
+      2 => const ChatListScreen(),
+      3 => const MyProfileScreen(),
       _ => const FeedScreen(),
     };
   }

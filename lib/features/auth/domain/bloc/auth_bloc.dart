@@ -19,11 +19,12 @@ class SignInRequested extends AuthEvent {
 
 class SignUpRequested extends AuthEvent {
   final String name;
+  final String city;
   final String email;
   final String password;
-  SignUpRequested(this.name, this.email, this.password);
+  SignUpRequested(this.name, this.city, this.email, this.password);
   @override
-  List<Object?> get props => [name, email, password];
+  List<Object?> get props => [name, city, email, password];
 }
 
 class SignOutRequested extends AuthEvent {}
@@ -96,6 +97,7 @@ Future<void> _onSignIn(SignInRequested e, Emitter<AuthState> emit) async {
     await Supabase.instance.client.from('profiles').upsert({
       'id': user.id,
       'name': e.name,
+      'city': e.city,
     });
     emit(AuthAuthenticated(user.id, e.name));
   } catch (err) {

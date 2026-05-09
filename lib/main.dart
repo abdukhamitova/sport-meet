@@ -6,6 +6,7 @@ import 'core/theme/app_theme.dart';
 import 'features/auth/domain/bloc/auth_bloc.dart';
 import 'router.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -16,12 +17,12 @@ void main() async {
     statusBarIconBrightness: Brightness.light,
     systemNavigationBarColor: AppColors.bg,
   ));
-  
+
   await dotenv.load(fileName: '.env');
   await Supabase.initialize(
-  url: dotenv.env['SUPABASE_URL']!,
-  anonKey: dotenv.env['SUPABASE_ANON_KEY']!,
-);
+    url: dotenv.env['SUPABASE_URL']!,
+    anonKey: dotenv.env['SUPABASE_ANON_KEY']!,
+  );
 
   runApp(const SportMeetApp());
 }

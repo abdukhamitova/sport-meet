@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../../core/theme/app_theme.dart';
+import '../../../../../core/constants/app_constants.dart';
 import '../../domain/models/event_post.dart';
 import '../cubit/events_feed_cubit.dart';
 import 'comments_bottom_sheet.dart';
@@ -40,6 +41,17 @@ class _EventCardState extends State<EventCard> with SingleTickerProviderStateMix
   void _onLike() {
     _likeController.forward(from: 0);
     context.read<EventsFeedCubit>().toggleLike(widget.post.id);
+  }
+
+  String _formatEventTime(String raw) {
+    final dt = DateTime.tryParse(raw)?.toLocal();
+    if (dt == null) return raw;
+    const months = ['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+    const days = ['пн','вт','ср','чт','пт','сб','вс'];
+    final d = days[dt.weekday - 1];
+    final h = dt.hour.toString().padLeft(2, '0');
+    final m = dt.minute.toString().padLeft(2, '0');
+    return '$d, ${dt.day} ${months[dt.month - 1]} в $h:$m';
   }
 
   String _timeAgo(DateTime dt) {
@@ -96,9 +108,9 @@ class _EventCardState extends State<EventCard> with SingleTickerProviderStateMix
                   Wrap(
                     spacing: 6, runSpacing: 6,
                     children: [
-                      if (post.sport != null) _Tag(post.sport!),
-                      if (post.location != null) _Tag('📍 ${post.location!}'),
-                      if (post.eventTime != null) _Tag('🕐 ${post.eventTime!}'),
+                      if (post.sport != null) _Tag(post.sport!, icon: AppConstants.sportIcon(post.sport)),
+                      if (post.location != null) _Tag(post.location!),
+                      if (post.eventTime != null) _Tag(_formatEventTime(post.eventTime!)),
                     ],
                   ),
                 ],
@@ -160,7 +172,8 @@ class _EventCardState extends State<EventCard> with SingleTickerProviderStateMix
 
 class _Tag extends StatelessWidget {
   final String label;
-  const _Tag(this.label);
+  final IconData? icon;
+  const _Tag(this.label, {this.icon});
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -169,6 +182,15 @@ class _Tag extends StatelessWidget {
       borderRadius: BorderRadius.circular(20),
       border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
     ),
-    child: Text(label, style: GoogleFonts.inter(fontSize: 12, color: AppColors.textSecondary)),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (icon != null) ...[
+          Icon(icon, size: 12, color: AppColors.textSecondary),
+          const SizedBox(width: 4),
+        ],
+        Text(label, style: GoogleFonts.inter(fontSize: 12, color: AppColors.textSecondary)),
+      ],
+    ),
   );
 }

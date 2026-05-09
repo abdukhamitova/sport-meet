@@ -7,6 +7,7 @@ import '../../../../core/utils/validators.dart';
 import '../../../../core/widgets/gradient_button.dart';
 import '../../../../core/widgets/sport_input.dart';
 import '../../domain/bloc/auth_bloc.dart';
+import '../../../../core/widgets/app_logo.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -17,6 +18,7 @@ class RegisterScreen extends StatefulWidget {
 class _RegisterScreenState extends State<RegisterScreen> {
   final _formKey = GlobalKey<FormState>();
   final _nameCtrl = TextEditingController();
+  final _cityCtrl = TextEditingController();
   final _ageCtrl = TextEditingController();
   final _emailCtrl = TextEditingController();
   final _passCtrl = TextEditingController();
@@ -26,7 +28,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   @override
   void dispose() {
-    _nameCtrl.dispose(); _ageCtrl.dispose();
+    _nameCtrl.dispose(); _cityCtrl.dispose(); _ageCtrl.dispose();
     _emailCtrl.dispose(); _passCtrl.dispose(); _confirmCtrl.dispose();
     super.dispose();
   }
@@ -34,7 +36,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
   void _submit() {
     if (_formKey.currentState!.validate()) {
       context.read<AuthBloc>().add(
-        SignUpRequested(_nameCtrl.text.trim(), _emailCtrl.text.trim(), _passCtrl.text),
+        SignUpRequested(
+          _nameCtrl.text.trim(),
+          _cityCtrl.text.trim(),
+          _emailCtrl.text.trim(),
+          _passCtrl.text,
+        ),
       );
     }
   }
@@ -65,26 +72,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
             SafeArea(
               child: Column(
                 children: [
-                  const SizedBox(height: 36),
-                  const Text('⚡', style: TextStyle(fontSize: 34)),
-                  const SizedBox(height: 12),
-                  Text('СПОРТМИТ',
-                    style: GoogleFonts.inter(fontSize: 38, fontWeight: FontWeight.w800, color: Colors.white, letterSpacing: 2)),
-                  const SizedBox(height: 4),
-                  Text('Создай аккаунт',
-                    style: GoogleFonts.inter(fontSize: 14, color: AppColors.textAccent, fontWeight: FontWeight.w500)),
+                  const SizedBox(height: 24),
+                  const AppLogo(size: 80, showText: true),
                   const SizedBox(height: 20),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: ['🏃', '⚽', '🏋️', '🎾', '🚴'].map((e) =>
-                      _SportIcon(emoji: e)).toList(),
-                  ),
                   Expanded(
-                    child: Align(
-                      alignment: Alignment.bottomCenter,
-                      child: _RegisterCard(
+                    child: _RegisterCard(
                         formKey: _formKey,
                         nameCtrl: _nameCtrl,
+                        cityCtrl: _cityCtrl,
                         ageCtrl: _ageCtrl,
                         emailCtrl: _emailCtrl,
                         passCtrl: _passCtrl,
@@ -95,7 +90,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         onToggleConfirm: () => setState(() => _obscureConfirm = !_obscureConfirm),
                         onSubmit: _submit,
                       ),
-                    ),
                   ),
                 ],
               ),
@@ -109,14 +103,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
 class _RegisterCard extends StatelessWidget {
   final GlobalKey<FormState> formKey;
-  final TextEditingController nameCtrl, ageCtrl, emailCtrl, passCtrl, confirmCtrl;
+  final TextEditingController nameCtrl, cityCtrl, ageCtrl, emailCtrl, passCtrl, confirmCtrl;
   final bool obscurePass, obscureConfirm;
   final VoidCallback onTogglePass, onToggleConfirm, onSubmit;
 
   const _RegisterCard({
-    required this.formKey, required this.nameCtrl, required this.ageCtrl,
-    required this.emailCtrl, required this.passCtrl, required this.confirmCtrl,
-    required this.obscurePass, required this.obscureConfirm,
+    required this.formKey, required this.nameCtrl, required this.cityCtrl,
+    required this.ageCtrl, required this.emailCtrl, required this.passCtrl,
+    required this.confirmCtrl, required this.obscurePass, required this.obscureConfirm,
     required this.onTogglePass, required this.onToggleConfirm, required this.onSubmit,
   });
 
@@ -132,19 +126,18 @@ class _RegisterCard extends StatelessWidget {
         boxShadow: [BoxShadow(color: AppColors.gradStart.withOpacity(0.28), blurRadius: 40, offset: const Offset(0, -8))],
       ),
       child: Column(
-        mainAxisSize: MainAxisSize.min,
         children: [
           Container(height: 3,
             decoration: BoxDecoration(gradient: AppGradients.accentLine,
               borderRadius: const BorderRadius.only(topLeft: Radius.circular(32), topRight: Radius.circular(32)))),
-          SingleChildScrollView(
+          Expanded(child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(28, 32, 28, 32),
             child: Form(
               key: formKey,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Создать аккаунт 🚀',
+                  Text('Создать аккаунт',
                     style: GoogleFonts.inter(fontSize: 24, fontWeight: FontWeight.w700, color: Colors.white)),
                   const SizedBox(height: 8),
                   Text('Заполни данные и начни находить партнёров',
@@ -153,13 +146,13 @@ class _RegisterCard extends StatelessWidget {
                   Row(
                     children: [
                       Expanded(
-                        child: SportInput(controller: nameCtrl, hint: '👤 Имя', validator: Validators.name),
+                        child: SportInput(controller: nameCtrl, hint: 'Имя', validator: Validators.name),
                       ),
                       const SizedBox(width: 12),
                       SizedBox(
                         width: 110,
                         child: SportInput(
-                          controller: ageCtrl, hint: '🎂 Возраст',
+                          controller: ageCtrl, hint: 'Возраст',
                           keyboardType: TextInputType.number,
                           validator: (v) => v == null || v.isEmpty ? 'Возраст' : null,
                         ),
@@ -167,13 +160,15 @@ class _RegisterCard extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 12),
+                  SportInput(controller: cityCtrl, hint: 'Город'),
+                  const SizedBox(height: 12),
                   SportInput(
-                    controller: emailCtrl, hint: '✉   Электронная почта',
+                    controller: emailCtrl, hint: 'Электронная почта',
                     keyboardType: TextInputType.emailAddress, validator: Validators.email,
                   ),
                   const SizedBox(height: 12),
                   SportInput(
-                    controller: passCtrl, hint: '🔒   Пароль',
+                    controller: passCtrl, hint: 'Пароль',
                     obscureText: obscurePass, validator: Validators.password,
                     suffix: IconButton(
                       icon: Icon(obscurePass ? Icons.visibility_outlined : Icons.visibility_off_outlined,
@@ -183,7 +178,7 @@ class _RegisterCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   SportInput(
-                    controller: confirmCtrl, hint: '🔒   Повтор пароля',
+                    controller: confirmCtrl, hint: 'Повтор пароля',
                     obscureText: obscureConfirm,
                     validator: (v) => Validators.confirmPassword(v, passCtrl.text),
                     suffix: IconButton(
@@ -237,7 +232,7 @@ class _RegisterCard extends StatelessWidget {
                 ],
               ),
             ),
-          ),
+          )),
         ],
       ),
     );
@@ -254,18 +249,6 @@ class _SocialBtn extends StatelessWidget {
       color: AppColors.input, borderRadius: BorderRadius.circular(12),
       border: Border.all(color: Colors.white.withOpacity(0.1))),
     child: Center(child: Text(label, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w500, color: Colors.white))),
-  );
-}
-
-class _SportIcon extends StatelessWidget {
-  final String emoji;
-  const _SportIcon({required this.emoji});
-  @override
-  Widget build(BuildContext context) => Container(
-    width: 52, height: 52, margin: const EdgeInsets.symmetric(horizontal: 4),
-    decoration: BoxDecoration(color: Colors.white.withOpacity(0.07), borderRadius: BorderRadius.circular(16),
-      border: Border.all(color: Colors.white.withOpacity(0.12))),
-    child: Center(child: Text(emoji, style: const TextStyle(fontSize: 22))),
   );
 }
 

@@ -17,8 +17,8 @@ class CreateEventScreen extends StatefulWidget {
 class _CreateEventScreenState extends State<CreateEventScreen> {
   final _contentCtrl = TextEditingController();
   final _locationCtrl = TextEditingController();
-  final _timeCtrl = TextEditingController();
   String? _selectedSport;
+  DateTime? _selectedDateTime;
   File? _imageFile;
   bool _saving = false;
 
@@ -26,8 +26,60 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
   void dispose() {
     _contentCtrl.dispose();
     _locationCtrl.dispose();
-    _timeCtrl.dispose();
     super.dispose();
+  }
+
+  Future<void> _pickDateTime() async {
+    final date = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now().add(const Duration(days: 1)),
+      firstDate: DateTime.now(),
+      lastDate: DateTime.now().add(const Duration(days: 365)),
+      builder: (ctx, child) => Theme(
+        data: Theme.of(ctx).copyWith(
+          colorScheme: ColorScheme.dark(
+            primary: AppColors.gradStart,
+            onPrimary: Colors.white,
+            surface: AppColors.surface,
+            onSurface: Colors.white,
+          ),
+        ),
+        child: child!,
+      ),
+    );
+    if (date == null || !mounted) return;
+
+    final time = await showTimePicker(
+      context: context,
+      initialTime: const TimeOfDay(hour: 12, minute: 0),
+      builder: (ctx, child) => Theme(
+        data: Theme.of(ctx).copyWith(
+          colorScheme: ColorScheme.dark(
+            primary: AppColors.gradStart,
+            onPrimary: Colors.white,
+            surface: AppColors.surface,
+            onSurface: Colors.white,
+          ),
+        ),
+        child: child!,
+      ),
+    );
+    if (time == null) return;
+
+    setState(() {
+      _selectedDateTime = DateTime(date.year, date.month, date.day, time.hour, time.minute);
+    });
+  }
+
+  String _formatDateTime(DateTime dt) {
+    const months = ['янв', 'фев', 'мар', 'апр', 'май', 'июн',
+                    'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+    const days = ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'];
+    final day = days[dt.weekday - 1];
+    final month = months[dt.month - 1];
+    final h = dt.hour.toString().padLeft(2, '0');
+    final m = dt.minute.toString().padLeft(2, '0');
+    return '$day, ${dt.day} $month в $h:$m';
   }
 
   bool get _canSubmit => _contentCtrl.text.trim().isNotEmpty;
@@ -51,7 +103,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
         content: _contentCtrl.text.trim(),
         sport: _selectedSport,
         location: _locationCtrl.text.trim().isEmpty ? null : _locationCtrl.text.trim(),
-        eventTime: _timeCtrl.text.trim().isEmpty ? null : _timeCtrl.text.trim(),
+        eventTime: _selectedDateTime?.toUtc().toIso8601String(),
         imageUrl: imageUrl,
       );
       if (mounted) navigator.pop();
@@ -204,15 +256,23 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
               ),
             ),
             const SizedBox(height: 12),
-            _FieldRow(
-              icon: Icons.access_time_rounded,
-              child: TextField(
-                controller: _timeCtrl,
-                style: GoogleFonts.inter(fontSize: 14, color: Colors.white),
-                decoration: InputDecoration(
-                  hintText: 'Время (напр. Сб 15:00)',
-                  hintStyle: GoogleFonts.inter(color: AppColors.textHint),
-                  border: InputBorder.none,
+            GestureDetector(
+              onTap: _pickDateTime,
+              child: _FieldRow(
+                icon: Icons.access_time_rounded,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  child: Text(
+                    _selectedDateTime != null
+                        ? _formatDateTime(_selectedDateTime!)
+                        : 'Дата и время',
+                    style: GoogleFonts.inter(
+                      fontSize: 14,
+                      color: _selectedDateTime != null
+                          ? Colors.white
+                          : AppColors.textHint,
+                    ),
+                  ),
                 ),
               ),
             ),

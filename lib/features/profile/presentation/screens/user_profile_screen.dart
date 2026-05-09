@@ -66,7 +66,6 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
     final bio = _profile!['bio'] ?? '';
     final sport = _profile!['sport'] ?? '';
     final level = _profile!['level'] ?? '';
-    final avatarEmoji = _profile!['avatar_emoji'] ?? '💪';
     final avatarUrl = _profile!['avatar_url'] as String?;
     final activeDays = List<int>.from(_profile!['active_days'] ?? []);
     final levelColor = _levelColor(level);
@@ -124,7 +123,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                     ),
                     child: avatarUrl != null
                         ? ClipOval(child: Image.network(avatarUrl, fit: BoxFit.cover, width: 80, height: 80))
-                        : Center(child: Text(avatarEmoji, style: const TextStyle(fontSize: 38))),
+                        : const Center(child: Icon(Icons.person, size: 38, color: Colors.white)),
                   ),
                   const SizedBox(height: 12),
                   Text(name,
@@ -138,7 +137,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                     children: [
                       if (sport.isNotEmpty) _Tag(label: sport),
                       if (sport.isNotEmpty && level.isNotEmpty) const SizedBox(width: 8),
-                      if (level.isNotEmpty) _Tag(label: '🏆 $level'),
+                      if (level.isNotEmpty) _Tag(label: level),
                     ],
                   ),
                   const SizedBox(height: 20),
@@ -190,7 +189,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                                 const SizedBox(height: 20),
                               ],
                               GradientButton(
-                                text: '💬 Написать',
+                                text: 'Написать',
                                 height: 56,
                                 borderRadius: 16,
                                 fontSize: 14,

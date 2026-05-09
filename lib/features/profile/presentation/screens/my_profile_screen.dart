@@ -52,7 +52,6 @@ class _MyProfileScreenState extends State<MyProfileScreen> {
     final bio = _profile?['bio'] ?? '';
     final level = _profile?['level'] ?? '';
     final sport = _profile?['sport'] ?? '';
-    final avatarEmoji = _profile?['avatar_emoji'] ?? '💪';
     final avatarUrl = _profile?['avatar_url'] as String?;
     final activeDays = List<int>.from(_profile?['active_days'] ?? []);
 
@@ -128,7 +127,7 @@ class _MyProfileScreenState extends State<MyProfileScreen> {
                           ),
                           child: avatarUrl != null
                               ? ClipOval(child: Image.network(avatarUrl, fit: BoxFit.cover, width: 80, height: 80))
-                              : Center(child: Text(avatarEmoji, style: const TextStyle(fontSize: 38))),
+                              : const Center(child: Icon(Icons.person, size: 38, color: Colors.white)),
                         ),
                         const SizedBox(height: 12),
                         Text(name,
@@ -142,7 +141,7 @@ class _MyProfileScreenState extends State<MyProfileScreen> {
                           children: [
                             if (sport.isNotEmpty) _Tag(label: sport),
                             if (sport.isNotEmpty) const SizedBox(width: 8),
-                            if (level.isNotEmpty) _Tag(label: '🏆 $level'),
+                            if (level.isNotEmpty) _Tag(label: level),
                           ],
                         ),
                         const SizedBox(height: 20),
@@ -194,7 +193,7 @@ class _MyProfileScreenState extends State<MyProfileScreen> {
                                       const SizedBox(height: 16),
                                     ],
                                     GradientButton(
-                                      text: '✏️ Редактировать профиль',
+                                      text: 'Редактировать профиль',
                                       height: 56,
                                       borderRadius: 16,
                                       fontSize: 14,
@@ -239,12 +238,11 @@ class _MyProfileScreenState extends State<MyProfileScreen> {
           Positioned(
             bottom: 0, left: 0, right: 0,
             child: SportMeetBottomNav(
-              currentIndex: 4,
+              currentIndex: 3,
               onTap: (i) {
                 if (i == 0) context.go('/home/0');
                 if (i == 1) context.go('/home/1');
                 if (i == 2) context.go('/home/2');
-                if (i == 3) context.go('/home/3');
               },
             ),
           ),

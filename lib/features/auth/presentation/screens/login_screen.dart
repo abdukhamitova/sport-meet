@@ -7,6 +7,7 @@ import '../../../../core/utils/validators.dart';
 import '../../../../core/widgets/gradient_button.dart';
 import '../../../../core/widgets/sport_input.dart';
 import '../../domain/bloc/auth_bloc.dart';
+import '../../../../core/widgets/app_logo.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -74,44 +75,8 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Column(
                 children: [
                   const SizedBox(height: 44),
-                  Container(
-                    width: 80,
-                    height: 80,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Colors.white.withOpacity(0.12),
-                      border: Border.all(color: Colors.white.withOpacity(0.15)),
-                    ),
-                    child: const Center(
-                      child: Text('⚡', style: TextStyle(fontSize: 34)),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    'СПОРТМИТ',
-                    style: GoogleFonts.inter(
-                      fontSize: 38,
-                      fontWeight: FontWeight.w800,
-                      color: Colors.white,
-                      letterSpacing: 2,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    'Найди партнёра для тренировок',
-                    style: GoogleFonts.inter(
-                      fontSize: 14,
-                      color: AppColors.textAccent,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
+                  const AppLogo(size: 90, showText: true),
                   const SizedBox(height: 24),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: ['🏃', '⚽', '🏋️', '🎾', '🚴'].map((e) =>
-                      _SportIcon(emoji: e),
-                    ).toList(),
-                  ),
                   Expanded(
                     child: Align(
                       alignment: Alignment.bottomCenter,
@@ -190,13 +155,19 @@ class _LoginCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Добро пожаловать 👋',
-                    style: GoogleFonts.inter(
-                      fontSize: 24,
-                      fontWeight: FontWeight.w700,
-                      color: Colors.white,
-                    ),
+                  Row(
+                    children: [
+                      Text(
+                        'Добро пожаловать',
+                        style: GoogleFonts.inter(
+                          fontSize: 24,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      const Icon(Icons.waving_hand_rounded, color: Colors.amber, size: 24),
+                    ],
                   ),
                   const SizedBox(height: 8),
                   Text(
@@ -206,7 +177,7 @@ class _LoginCard extends StatelessWidget {
                   const SizedBox(height: 28),
                   SportInput(
                     controller: emailCtrl,
-                    hint: '✉   Электронная почта',
+                    hint: 'Электронная почта',
                     keyboardType: TextInputType.emailAddress,
                     active: true,
                     validator: Validators.email,
@@ -214,7 +185,7 @@ class _LoginCard extends StatelessWidget {
                   const SizedBox(height: 12),
                   SportInput(
                     controller: passCtrl,
-                    hint: '🔒   Пароль',
+                    hint: 'Пароль',
                     obscureText: obscure,
                     validator: Validators.password,
                     suffix: IconButton(
@@ -250,28 +221,6 @@ class _LoginCard extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 20),
-                  Row(
-                    children: [
-                      Expanded(child: Container(height: 1, color: AppColors.divider)),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                        child: Text(
-                          'или войти через',
-                          style: GoogleFonts.inter(fontSize: 12, color: AppColors.textHint),
-                        ),
-                      ),
-                      Expanded(child: Container(height: 1, color: AppColors.divider)),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
-                  Row(
-                    children: [
-                      Expanded(child: _SocialButton(label: 'G  Google')),
-                      const SizedBox(width: 12),
-                      Expanded(child: _SocialButton(label: ' Apple')),
-                    ],
-                  ),
-                  const SizedBox(height: 20),
                   Center(
                     child: GestureDetector(
                       onTap: () => context.go('/register'),
@@ -298,52 +247,6 @@ class _LoginCard extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-class _SocialButton extends StatelessWidget {
-  final String label;
-  const _SocialButton({required this.label});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 48,
-      decoration: BoxDecoration(
-        color: AppColors.input,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.white.withOpacity(0.1)),
-      ),
-      child: Center(
-        child: Text(
-          label,
-          style: GoogleFonts.inter(
-            fontSize: 14,
-            fontWeight: FontWeight.w500,
-            color: Colors.white,
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _SportIcon extends StatelessWidget {
-  final String emoji;
-  const _SportIcon({required this.emoji});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 52, height: 52,
-      margin: const EdgeInsets.symmetric(horizontal: 4),
-      decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.07),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.white.withOpacity(0.12)),
-      ),
-      child: Center(child: Text(emoji, style: const TextStyle(fontSize: 22))),
     );
   }
 }

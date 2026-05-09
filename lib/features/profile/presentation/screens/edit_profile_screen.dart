@@ -191,13 +191,13 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           ),
                         ),
                         const SizedBox(height: 20),
-                        _SectionLabel('👤 Основное'),
+                        _SectionLabel('Основное'),
                         const SizedBox(height: 12),
                         SportInput(controller: _nameCtrl, hint: 'Имя', active: true),
                         const SizedBox(height: 12),
-                        SportInput(controller: _cityCtrl, hint: '📍 Город'),
+                        SportInput(controller: _cityCtrl, hint: 'Город'),
                         const SizedBox(height: 20),
-                        _SectionLabel('🏋️ Спорт'),
+                        _SectionLabel('Спорт'),
                         const SizedBox(height: 12),
                         Wrap(
                           spacing: 8, runSpacing: 8,
@@ -247,7 +247,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           ],
                         ),
                         const SizedBox(height: 20),
-                        _SectionLabel('📅 Активные дни'),
+                        _SectionLabel('Активные дни'),
                         const SizedBox(height: 12),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -269,7 +269,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           )),
                         ),
                         const SizedBox(height: 20),
-                        _SectionLabel('✍️ О себе'),
+                        _SectionLabel('О себе'),
                         const SizedBox(height: 12),
                         Container(
                           decoration: BoxDecoration(
